@@ -1,4 +1,4 @@
-;<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -314,8 +314,10 @@ var app = initializeApp({
 });
 var db = initializeFirestore(app, {
   localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
-  // rede de empresa costuma bloquear WebSocket; isso detecta e usa outro caminho
-  experimentalAutoDetectLongPolling: true
+  // a rede da loja bloqueia o canal de tempo real do Firestore;
+  // este modo usa requisições comuns, que passam pelo proxy
+  experimentalForceLongPolling: true,
+  useFetchStreams: false
 });
 var colPlacas = collection(db, 'placas');
 
