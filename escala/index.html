@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Escala de folgas</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1614);--ink:light-dark(#241a17,#f8efe9);--soft:light-dark(#6b5a54,#c4b1a8);--line:light-dark(#dccfc9,#4a3d38);--red:#c22e1c;--sun:light-dark(#ffe38f,#5a4510);--off:light-dark(#dcebff,#1f3c60)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.w{max-width:1100px;margin:auto;padding:0 16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff;padding:14px 0}
+header .w{display:flex;align-items:center;gap:8px}
+h1{font-size:clamp(24px,6vw,36px);line-height:1.05;font-weight:800;margin:0;flex:1;text-align:center}
+header button{width:44px;height:44px;border:0;border-radius:50%;background:#8f1f11;color:#fff;font-size:24px;line-height:1}
+.a{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0}.a p{flex:1 1 220px}#st{margin:0;color:var(--soft);font-size:15px}
+</style>
+<style>
+.b{min-height:48px;padding:0 18px;border:1px solid var(--soft);border-radius:8px;background:none;font-weight:600}
+#login{max-width:420px;margin:32px auto;padding:0 16px}#login h1{color:var(--ink);text-align:left}
+#login label{display:block;margin-top:14px;font-weight:600}
+#login input{width:100%;height:48px;border:1px solid var(--soft);border-radius:8px;padding:0 12px;background:none}
+#login .k{width:100%;margin-top:18px;background:var(--red);border-color:var(--red);color:#fff}
+.lk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0;color:var(--soft)}
+[hidden]{display:none!important}
+#login h1{flex:none}
+</style>
+<form id="login" hidden><h1>Escala de folgas</h1><p>Entre com o e-mail liberado para a escala.</p>
+<label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required>
+<label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" required>
+<button class="b k" id="ent">Entrar</button><button type="button" class="lk" id="esq">Criar ou trocar minha senha</button>
+<p id="le" role="alert"></p></form>
+<div id="app" hidden><header><div class="w"><button id="ant" aria-label="Mês anterior">‹</button><h1 id="mes">Janeiro de 2027</h1><button id="prox" aria-label="Próximo mês">›</button></div></header>
+<style>
+main{padding-bottom:40px}
+#g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+#g>*{background:var(--bg)}
+.h{text-align:center;font-weight:600;font-size:13px;padding:6px 0}
+.d{border:0;border-radius:0;text-align:left;padding:4px;min-height:84px;display:flex;flex-direction:column;gap:3px}
+.d b{font-size:16px;line-height:1.2}
+#g .s{background:var(--sun)}
+.n{font-size:13px;line-height:1.35;background:var(--off);border-radius:3px;padding:1px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s .n{background:var(--red);color:#fff}
+@media(min-width:700px){.d{min-height:108px;padding:8px}.n{font-size:15px;padding:2px 6px}.h{font-size:15px}}
+</style>
+<main class="w"><div class="a"><p id="st" role="status">Carregando a escala…</p><button class="b" id="imp" disabled>Imprimir o mês</button></div><p id="im" role="status"></p><div id="g"></div>
+<style>
+h2{font-size:22px;margin:32px 0 4px}
+.p{padding:12px 0;border-bottom:1px solid var(--line)}.p b{font-size:18px}.p div{color:var(--soft)}
+</style>
+<h2>Por pessoa</h2><div id="r"></div><button class="lk" id="sair"></button></main></div>
+<style>
+dialog{border:0;padding:20px 16px 24px;background:var(--bg);color:var(--ink);width:100%;max-width:520px;margin:auto auto 0;border-radius:16px 16px 0 0;max-height:85vh;overflow:auto}
+dialog::backdrop{background:#0009}
+@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+dialog h2{margin:0}dialog p{margin:2px 0 14px;color:var(--soft)}
+#c{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+#c button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;overflow-wrap:anywhere}
+#c button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.l{display:flex;gap:8px;margin-bottom:14px}
+.l input{flex:1;height:48px;border:1px solid var(--soft);border-radius:8px;padding:0 12px;background:none}
+#dlg .b,.a .b,#login .b{cursor:pointer}.b{min-height:48px;padding:0 18px;border:1px solid var(--soft);border-radius:8px;background:none;font-weight:600}
+.l .k{flex:1;background:var(--red);border-color:var(--red);color:#fff}
+#e:empty,#im:empty{display:none}#dlg #e{color:light-dark(#b0200f,#ff9b8c)}
+</style>
+<dialog id="dlg" aria-labelledby="t"><h2 id="t"></h2><p id="q"></p><div id="c"></div>
+<form id="f" class="l"><input id="nome" aria-label="Nome da pessoa" placeholder="Nome da pessoa" autocomplete="off" maxlength="40"><button class="b">Adicionar</button></form>
+<p id="e" role="alert"></p><div class="l" style="margin:0"><button class="b" id="x">Cancelar</button><button class="b k" id="ok">Salvar</button></div></dialog>
+<script src="jspdf.umd.min.js"></script>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,sendPasswordResetEmail,signOut}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+import{initializeFirestore,collection,doc,onSnapshot,runTransaction,serverTimestamp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+const fb=initializeApp({
+  apiKey:"AIzaSyCltD4TzYkrN6bMc4hmSF1vjC6_YFLHtZQ",
+  authDomain:"placas-ledur.firebaseapp.com",
+  projectId:"placas-ledur",
+  storageBucket:"placas-ledur.firebasestorage.app",
+  messagingSenderId:"518682216405",
+  appId:"1:518682216405:web:7f5f114839449a05c39f5c"
+});
+const auth=getAuth(fb);auth.languageCode='pt-BR';
+// a rede da loja bloqueia o canal de tempo real; este modo usa requisições comuns (igual às placas)
+const db=initializeFirestore(fb,{experimentalForceLongPolling:true,useFetchStreams:false});
+/*TESTE*/
+const col=collection(db,'escala');
+const $=i=>document.getElementById(i);
+const M=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const D=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+let dias={},hoje=new Date(),ini=new Date(2027,0,1),v=hoje>ini?new Date(hoje.getFullYear(),hoje.getMonth(),1):ini,ab=null,base="",para=null,sel=[],extra=[],pronto=false;
+const id=(d)=>`${v.getFullYear()}-${String(v.getMonth()+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const dt=k=>{const[a,m,d]=k.split('-').map(Number);return new Date(a,m-1,d)};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const igual=(a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'})===0;
+const nomes=()=>{const o=[];for(const n of[...Object.values(dias).flat(),...extra])if(!o.some(x=>igual(x,n)))o.push(n);return o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
+function tela(){
+  $('mes').textContent=`${M[v.getMonth()]} de ${v.getFullYear()}`;
+  const g=$('g'),f=document.activeElement?.dataset?.k;g.replaceChildren(...D.map((x,i)=>el('div','h'+(i?'':' s'),x.slice(0,3))));
+  for(let i=0;i<v.getDay();i++)g.append(el('div'));
+  const t=new Date(v.getFullYear(),v.getMonth()+1,0).getDate(),P={};
+  for(let d=1;d<=t;d++){
+    const k=id(d),w=dt(k).getDay(),l=dias[k]||[],b=el('button','d'+(w?'':' s'));
+    b.dataset.k=k;b.disabled=!pronto;b.append(el('b','',d),...l.map(n=>el('span','n',n)));
+    b.setAttribute('aria-label',`${D[w]}, dia ${d}. ${w?'Folga':'Trabalha'}: ${l.join(', ')||'ninguém registrado'}`);
+    b.onclick=()=>abre(k);g.append(b);
+    for(const n of l){const p=P[Object.keys(P).find(x=>igual(x,n))||n]??={f:[],s:[]};w?p.f.push(`${D[w].toLowerCase()} ${d}`):p.s.push(d)}
+  }
+  const z=(v.getDay()+t)%7;if(z)for(let i=z;i<7;i++)g.append(el('div'));
+  if(f)g.querySelector(`[data-k="${f}"]`)?.focus();
+  const N=Object.keys(P).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('r').replaceChildren(...(N.length?N.map(n=>{const p=el('div','p');p.append(el('b','',n),el('div','','Folgas: '+(P[n].f.join(', ')||'nenhuma')),el('div','','Domingos que trabalha: '+(P[n].s.join(', ')||'nenhum')));return p}):[el('p','',pronto?'Nenhum registro neste mês.':'')]));
+}
+function chips(){$('c').replaceChildren(...nomes().map(n=>{const on=sel.some(x=>igual(x,n)),b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',on);b.onclick=()=>{sel=on?sel.filter(x=>!igual(x,n)):[...sel,n];const i=[...$('c').children].indexOf(b);chips();$('c').children[i]?.focus()};return b}))}
+function abre(k,s){
+  ab=k;base=JSON.stringify(dias[k]||[]);sel=s||[...(dias[k]||[])];const d=dt(k),w=d.getDay();
+  $('t').textContent=`${D[w]}, ${d.getDate()} de ${M[d.getMonth()].toLowerCase()}`;
+  $('q').textContent=w?'Quem folga neste dia?':'Quem trabalha neste domingo?';
+  $('e').textContent='';$('nome').value='';chips();if(!$('dlg').open)$('dlg').showModal();
+}
+function soma(){const n=$('nome').value.trim().replace(/\s+/g,' ');if(!n)return;const j=nomes().find(x=>igual(x,n))||n;if(!nomes().includes(j))extra.push(j);if(!sel.some(x=>igual(x,j)))sel.push(j);$('nome').value='';chips()}
+$('f').onsubmit=e=>{e.preventDefault();soma()};
+$('x').onclick=()=>$('dlg').close();
+$('dlg').onclose=()=>{ab=null};
+$('ok').onclick=async()=>{
+  soma();const k=ab,l=[...sel],igualL=(a,b)=>JSON.stringify(a||[])===b;
+  if(igualL(l,base)){$('dlg').close();return}
+  $('ok').disabled=true;$('ok').textContent='Salvando…';$('e').textContent='';
+  try{
+    // a transação confere no servidor se ninguém mudou o dia enquanto a janela estava aberta
+    const atual=await runTransaction(db,async t=>{
+      const r=doc(col,k),antes=(await t.get(r)).data()?.nomes||[];
+      if(!igualL(antes,base))return antes;
+      t.set(r,{nomes:l,antes,por:auth.currentUser.email,em:serverTimestamp()});return null;
+    });
+    if(atual){dias[k]=atual;tela();abre(k);$('e').textContent='Outra pessoa acabou de mudar este dia. Esta é a versão atual: confira e salve de novo.'}
+    else{dias[k]=l;tela();$('dlg').close()}
+  }catch(e){$('e').textContent=e.code==='permission-denied'?'Seu e-mail não está liberado para editar a escala.':'Não salvou. Verifique a internet e toque em Salvar de novo.'}
+  $('ok').disabled=false;$('ok').textContent='Salvar';
+};
+const muda=n=>{v=new Date(v.getFullYear(),v.getMonth()+n,1);tela()};
+$('ant').onclick=()=>muda(-1);$('prox').onclick=()=>muda(1);
+function pdf(){
+  const p=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'}),X=10,W=277/7,Y=34;
+  const t=new Date(v.getFullYear(),v.getMonth()+1,0).getDate(),R=Math.ceil((v.getDay()+t)/7);
+  p.setFont('helvetica','bold').setFontSize(24).text(`Escala de ${M[v.getMonth()].toLowerCase()} de ${v.getFullYear()}`,X,17);
+  p.setFont('helvetica','normal').setFontSize(11).text('Segunda a sábado: quem está de folga. Domingo: quem trabalha.',X,24);
+  p.setDrawColor(90).setLineWidth(.3);
+  D.forEach((n,i)=>{p.setFillColor(...(i?[235,235,235]:[255,227,143])).rect(X+i*W,Y-7,W,7,'FD');p.setFont('helvetica','bold').setFontSize(12).text(n,X+i*W+W/2,Y-2,{align:'center'})});
+  // Uma só letra para o mês todo: um nome por linha se couber, senão nomes separados por vírgula
+  const cel=(c,z,junto)=>{const l=dias[id(c-v.getDay()+1)]||[],d=c-v.getDay()+1;if(d<1||d>t||!l.length)return[];p.setFont('helvetica','normal').setFontSize(z);return junto?p.splitTextToSize(l.join(', '),W-4):l.flatMap(n=>p.splitTextToSize(n,W-4))};
+  let z=14,j=false,q,A;
+  for(;;){
+    q=Array.from({length:R*7},(_,c)=>cel(c,z,j));
+    A=Array.from({length:R},(_,r)=>10+Math.max(...q.slice(r*7,r*7+7).map(l=>l.length))*z*.42);
+    if(A.reduce((x,y)=>x+y)<=166||(j&&z<=6))break;
+    if(!j&&z<=11){j=true;z=14}else z-=.5;
+  }
+  const sobra=Math.max(0,166-A.reduce((x,y)=>x+y))/R;let y=Y;
+  for(let r=0;r<R;r++){
+    const h=A[r]+sobra;
+    for(let i=0;i<7;i++){
+      const c=r*7+i,d=c-v.getDay()+1,x=X+i*W;
+      if(i)p.rect(x,y,W,h);else p.setFillColor(255,243,205).rect(x,y,W,h,'FD');
+      if(d<1||d>t)continue;
+      p.setFont('helvetica','bold').setFontSize(14).text(String(d),x+2,y+6);
+      if(q[c].length)p.setFont('helvetica','normal').setFontSize(z).text(q[c],x+2,y+8+z*.36,{lineHeightFactor:1.18});
+    }
+    y+=h;
+  }
+  return p;
+}
+$('imp').onclick=()=>{
+  const m=$('im'),p=pdf();m.textContent='';
+  if(matchMedia('(pointer:fine)').matches){p.autoPrint();if(window.open(p.output('bloburl')))return}
+  p.save(`escala-${id(1).slice(0,7)}.pdf`);m.textContent='PDF baixado. Abra o arquivo e imprima em A4, na horizontal.';
+};
+$('login').onsubmit=async e=>{
+  e.preventDefault();$('le').textContent='';$('ent').disabled=true;
+  try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('se').value);$('se').value=''}
+  catch(x){$('le').textContent=({'auth/network-request-failed':'Sem conexão. Verifique a internet.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/operation-not-allowed':'O login por e-mail ainda não foi ativado no Firebase.','auth/configuration-not-found':'O login ainda não foi ativado no Firebase.'})[x.code]||'E-mail ou senha incorretos.'}
+  $('ent').disabled=false;
+};
+$('esq').onclick=async()=>{
+  const e=$('em').value.trim();if(!e){$('le').textContent='Digite seu e-mail primeiro.';$('em').focus();return}
+  try{await sendPasswordResetEmail(auth,e)}catch(x){if(x.code!=='auth/user-not-found'){$('le').textContent='Não consegui enviar. Confira o e-mail e a internet.';return}}
+  $('le').textContent='Se este e-mail estiver cadastrado, você vai receber um link para criar a senha. Olhe também o spam.';
+};
+$('sair').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+  para?.();para=null;dias={};extra=[];pronto=false;$('imp').disabled=true;if($('dlg').open)$('dlg').close();
+  $('login').hidden=!!u;$('app').hidden=!u;if(!u)return;
+  $('sair').textContent=`Sair (${u.email})`;$('st').textContent='Carregando a escala…';tela();
+  const tm=setTimeout(()=>{if(!pronto)$('st').textContent='Está demorando para carregar. Verifique a internet.'},10000);
+  para=onSnapshot(col,s=>{
+    if(s.metadata.fromCache&&!pronto)return;
+    clearTimeout(tm);dias={};s.forEach(d=>{const n=d.data().nomes;if(Array.isArray(n)&&/^\d{4}-\d\d-\d\d$/.test(d.id))dias[d.id]=n.map(String)});
+    pronto=true;$('imp').disabled=false;$('st').textContent='Toque no dia. Segunda a sábado: quem folga. Domingo: quem trabalha.';tela();
+  },e=>{clearTimeout(tm);pronto=false;tela();$('imp').disabled=true;$('st').textContent=e.code==='permission-denied'?'Seu e-mail ainda não está liberado para ver a escala.':'Não consegui carregar a escala. Atualize a página.'});
+});
+</script></body></html>
